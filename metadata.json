@@ -1,0 +1,8 @@
+{
+  "name": "LedgerPOS — Hotel Billing & F&B Manager",
+  "description": "Complete hospitality billing POS, kitchen order ticketing, expense calculator, supplier price tracking, payroll, and 7-day profit forecasting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

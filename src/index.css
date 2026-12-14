@@ -1,0 +1,268 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Porcelain Professional (Light Mode) */
+:root {
+  --bg-primary: #F4F7FC;
+  --bg-secondary: #EDF2F8;
+  --bg-sidebar: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --accent-primary: #2457E8;
+  --accent-primary-hover: #1D49C8;
+  --accent-primary-soft: rgba(36, 87, 232, 0.09);
+  --accent-secondary: #0D9B78;
+  --accent-secondary-soft: rgba(13, 155, 120, 0.10);
+  --text-primary: #17243A;
+  --text-secondary: #65738A;
+  --text-muted: #8995A7;
+  --border-color: #E2E8F0;
+  --border-subtle: #EDF2F8;
+  --success: #0D9B78;
+  --success-soft: rgba(13, 155, 120, 0.10);
+  --warning: #D99720;
+  --warning-soft: rgba(217, 151, 32, 0.12);
+  --danger: #DC5364;
+  --danger-soft: rgba(220, 83, 100, 0.10);
+  --info: #3478E5;
+  --info-soft: rgba(52, 120, 229, 0.10);
+  --spot-color: rgba(36, 87, 232, 0.075);
+  --card-shadow: 0 1px 2px rgba(23, 36, 58, 0.04), 0 4px 12px -4px rgba(23, 36, 58, 0.03);
+  --card-shadow-hover: 0 8px 24px -8px rgba(23, 36, 58, 0.10);
+  color-scheme: light;
+}
+
+/* Midnight Financial (Dark Mode) */
+.dark {
+  --bg-primary: #0B1020;
+  --bg-secondary: #10182A;
+  --bg-sidebar: #0D1424;
+  --bg-card: #121C30;
+  --bg-elevated: #1B263B;
+  --accent-primary: #3867F5;
+  --accent-primary-hover: #4C78FA;
+  --accent-primary-soft: rgba(56, 103, 245, 0.16);
+  --accent-secondary: #35D6B0;
+  --accent-secondary-soft: rgba(53, 214, 176, 0.13);
+  --text-primary: #F1F5FC;
+  --text-secondary: #A0AEC2;
+  --text-muted: #73829A;
+  --border-color: #26334A;
+  --border-subtle: #1B263B;
+  --success: #35D6B0;
+  --success-soft: rgba(53, 214, 176, 0.14);
+  --warning: #F5B84B;
+  --warning-soft: rgba(245, 184, 75, 0.14);
+  --danger: #F16F79;
+  --danger-soft: rgba(241, 111, 121, 0.14);
+  --info: #63A5FF;
+  --info-soft: rgba(99, 165, 255, 0.14);
+  --spot-color: rgba(56, 103, 245, 0.16);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --card-shadow-hover: 0 12px 28px -10px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* React Bits Spotlight Surface */
+.rb-spotlight {
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition: border-color 180ms ease, box-shadow 200ms ease, transform 180ms ease, background-color 200ms ease;
+}
+
+.rb-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spot-color),
+    transparent 68%
+  );
+  z-index: 0;
+}
+
+.rb-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* React Bits Glare Hover overlay */
+.rb-glare {
+  position: relative;
+  overflow: hidden;
+}
+
+.rb-glare::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    260px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.16),
+    transparent 65%
+  );
+  z-index: 2;
+}
+
+.rb-glare:hover::after {
+  opacity: 1;
+}
+
+/* React Bits Gradient Text */
+@keyframes rb-gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.rb-gradient-text {
+  background: linear-gradient(120deg, var(--accent-primary), var(--info), var(--accent-secondary), var(--accent-primary));
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rb-gradient-shift 9s ease-in-out infinite;
+}
+
+/* Lightweight GPU-composited Aurora Backdrop */
+@keyframes rb-aurora-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0) scale(1.04);
+  }
+}
+
+.rb-aurora-layer {
+  animation: rb-aurora-drift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle Architectural Grid */
+.bg-enterprise-grid {
+  background-image:
+    linear-gradient(to right, rgba(137, 149, 167, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(137, 149, 167, 0.09) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.dark .bg-enterprise-grid {
+  background-image:
+    linear-gradient(to right, rgba(115, 130, 154, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(115, 130, 154, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rb-aurora-layer {
+    animation: none !important;
+  }
+}
+
+/* Clean Print Layouts for Invoices & Thermal KOT Slips */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body.print-kot .app-shell,
+  body.print-kot .invoice-modal-root {
+    display: none !important;
+  }
+
+  body.print-kot .kot-modal-root {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  body.print-bill .app-shell,
+  body.print-bill .kot-modal-root {
+    display: none !important;
+  }
+
+  body.print-bill .invoice-modal-root {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .print-sheet,
+  .print-sheet * {
+    color: #000000 !important;
+    background: transparent !important;
+    border-color: #d4d4d8 !important;
+    box-shadow: none !important;
+  }
+
+  .print-sheet {
+    background: #ffffff !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    border: 0 !important;
+  }
+}
